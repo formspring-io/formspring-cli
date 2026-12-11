@@ -4941,7 +4941,7 @@
                             },
                             "providers": {
                                 "type": "array",
-                                "items": []
+                                "items": {}
                             },
                             "active_runs": {
                                 "type": "integer"
@@ -4957,7 +4957,7 @@
                             },
                             "limits": {
                                 "type": "array",
-                                "items": []
+                                "items": {}
                             },
                             "ai_credits": {
                                 "type": "object"
@@ -5856,23 +5856,23 @@
                             },
                             "row_categories": {
                                 "type": "array",
-                                "items": []
+                                "items": {}
                             },
                             "column_categories": {
                                 "type": "array",
-                                "items": []
+                                "items": {}
                             },
                             "cells": {
                                 "type": "array",
-                                "items": []
+                                "items": {}
                             },
                             "row_totals": {
                                 "type": "array",
-                                "items": []
+                                "items": {}
                             },
                             "column_totals": {
                                 "type": "array",
-                                "items": []
+                                "items": {}
                             },
                             "base": {
                                 "type": "object"
@@ -6916,7 +6916,7 @@
                                 "type": "array",
                                 "items": {
                                     "type": "array",
-                                    "items": []
+                                    "items": {}
                                 }
                             }
                         }
@@ -14888,7 +14888,7 @@
                                 },
                                 "value": {
                                     "type": "array",
-                                    "items": [],
+                                    "items": {},
                                     "description": "Any of these. label, assignee and queue take ids; text is compared without regard to case"
                                 }
                             }
@@ -36906,7 +36906,7 @@
                                                     "type": "array",
                                                     "items": {
                                                         "type": "array",
-                                                        "items": []
+                                                        "items": {}
                                                     }
                                                 },
                                                 "labels": {
@@ -40669,7 +40669,7 @@
                                                     "type": "array",
                                                     "items": {
                                                         "type": "array",
-                                                        "items": []
+                                                        "items": {}
                                                     }
                                                 },
                                                 "labels": {
@@ -54015,7 +54015,7 @@
                                                         },
                                                         "categories": {
                                                             "type": "array",
-                                                            "items": []
+                                                            "items": {}
                                                         },
                                                         "multi_observed": {
                                                             "type": "boolean"
@@ -54039,7 +54039,7 @@
                                                         },
                                                         "categories": {
                                                             "type": "array",
-                                                            "items": []
+                                                            "items": {}
                                                         },
                                                         "multi_observed": {
                                                             "type": "boolean"
@@ -54062,7 +54062,7 @@
                                                     "type": "array",
                                                     "items": {
                                                         "type": "array",
-                                                        "items": []
+                                                        "items": {}
                                                     }
                                                 },
                                                 "row_totals": {
@@ -54169,7 +54169,7 @@
                                                         },
                                                         "comparisons": {
                                                             "type": "array",
-                                                            "items": []
+                                                            "items": {}
                                                         },
                                                         "overall": {
                                                             "type": "object"
@@ -55115,23 +55115,23 @@
                                                         },
                                                         "surveys": {
                                                             "type": "array",
-                                                            "items": []
+                                                            "items": {}
                                                         },
                                                         "segments": {
                                                             "type": "array",
-                                                            "items": []
+                                                            "items": {}
                                                         },
                                                         "chart": {
                                                             "type": "array",
-                                                            "items": []
+                                                            "items": {}
                                                         },
                                                         "table": {
                                                             "type": "array",
-                                                            "items": []
+                                                            "items": {}
                                                         },
                                                         "notices": {
                                                             "type": "array",
-                                                            "items": []
+                                                            "items": {}
                                                         }
                                                     }
                                                 }
@@ -56689,7 +56689,7 @@
                                                         },
                                                         "widgets": {
                                                             "type": "array",
-                                                            "items": []
+                                                            "items": {}
                                                         }
                                                     }
                                                 }
