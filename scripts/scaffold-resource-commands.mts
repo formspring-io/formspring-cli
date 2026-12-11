@@ -72,6 +72,8 @@ const RESOURCE_PREFIXES = [
   'forms.submissions.files',
   'forms.imports',
   'forms.webhooks',
+  'forms.test-cases',
+  'webhooks.failed-deliveries',
   'bookings',
   'migrations',
   'sandbox',

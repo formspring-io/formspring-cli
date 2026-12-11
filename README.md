@@ -61,6 +61,7 @@ parameters are flags (`--contact`, `--form`, ...), list filters are flags, and `
 | Data | `data-tables`, `data-tables rows` |
 | Documents and signing | `forms submissions documents`, `forms submissions signing` (send, remind, void, verify, evidence, signed-document) |
 | Migrations | `forms imports`, `migrations`, `sandbox`, `tokens audit` |
+| Form testing and webhooks | `forms test-cases` (`list`, `create`, `update`, `delete`, `run`), `webhooks failed-deliveries replay` |
 
 Anything without a named command is still reachable with `formspring api request`.
 
