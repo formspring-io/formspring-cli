@@ -1847,6 +1847,36 @@
     "name": "api.forms.submissions.signing.void"
   },
   {
+    "cli_command": "forms test-cases list",
+    "method": "GET",
+    "path": "/forms/{form}/test-cases",
+    "name": "api.forms.test-cases.index"
+  },
+  {
+    "cli_command": "forms test-cases create",
+    "method": "POST",
+    "path": "/forms/{form}/test-cases",
+    "name": "api.forms.test-cases.store"
+  },
+  {
+    "cli_command": "forms test-cases run",
+    "method": "POST",
+    "path": "/forms/{form}/test-cases/run",
+    "name": "api.forms.test-cases.run"
+  },
+  {
+    "cli_command": "forms test-cases delete",
+    "method": "DELETE",
+    "path": "/forms/{form}/test-cases/{testCase}",
+    "name": "api.forms.test-cases.destroy"
+  },
+  {
+    "cli_command": "forms test-cases update",
+    "method": "PUT",
+    "path": "/forms/{form}/test-cases/{testCase}",
+    "name": "api.forms.test-cases.update"
+  },
+  {
     "cli_command": "forms webhooks list",
     "method": "GET",
     "path": "/forms/{form}/webhooks",
@@ -2499,5 +2529,11 @@
     "method": "GET",
     "path": "/tokens/{token}/audit",
     "name": "api.tokens.audit"
+  },
+  {
+    "cli_command": "webhooks failed-deliveries replay",
+    "method": "POST",
+    "path": "/webhooks/failed-deliveries/replay",
+    "name": "api.webhooks.failed-deliveries.replay"
   }
 ]

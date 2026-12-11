@@ -608,6 +608,10 @@
                     "name": {
                         "type": "string"
                     },
+                    "project": {
+                        "type": "string",
+                        "nullable": true
+                    },
                     "enabled": {
                         "type": "boolean"
                     },
@@ -624,6 +628,10 @@
                     },
                     "name": {
                         "type": "string"
+                    },
+                    "project": {
+                        "type": "string",
+                        "nullable": true
                     },
                     "website_url": {
                         "type": "string",
@@ -685,6 +693,67 @@
                                 }
                             }
                         }
+                    },
+                    "downgrade_redirect_url": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "downgrade": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "integer"
+                            },
+                            "name": {
+                                "type": "string"
+                            },
+                            "slug": {
+                                "type": "string"
+                            },
+                            "url": {
+                                "type": "string"
+                            },
+                            "published": {
+                                "type": "boolean"
+                            },
+                            "published_articles": {
+                                "type": "integer"
+                            },
+                            "redirect_url": {
+                                "type": "string",
+                                "nullable": true
+                            },
+                            "state": {
+                                "type": "string",
+                                "enum": [
+                                    "live",
+                                    "grace",
+                                    "redirect",
+                                    "offline"
+                                ]
+                            },
+                            "grace_started_at": {
+                                "type": "string",
+                                "format": "date-time",
+                                "nullable": true
+                            },
+                            "grace_ends_at": {
+                                "type": "string",
+                                "format": "date-time",
+                                "nullable": true
+                            },
+                            "after_grace": {
+                                "type": "string",
+                                "enum": [
+                                    "redirect",
+                                    "offline"
+                                ]
+                            },
+                            "grace_days": {
+                                "type": "integer"
+                            }
+                        },
+                        "description": "What visitors get when the plan no longer includes the help center: live, a grace period, a redirect or offline"
                     }
                 }
             },
@@ -1631,6 +1700,9 @@
                             },
                             "revisions": {
                                 "type": "boolean"
+                            },
+                            "html": {
+                                "type": "boolean"
                             }
                         }
                     },
@@ -1668,6 +1740,10 @@
                         "type": "string"
                     },
                     "description": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "source_client": {
                         "type": "string",
                         "nullable": true
                     },
@@ -1760,6 +1836,10 @@
                         "type": "string",
                         "nullable": true
                     },
+                    "source_client": {
+                        "type": "string",
+                        "nullable": true
+                    },
                     "latest_version": {
                         "type": "integer",
                         "nullable": true
@@ -1781,6 +1861,13 @@
                         "type": "array",
                         "items": {
                             "type": "object"
+                        }
+                    },
+                    "drift": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "description": "Drift of each live, staged or awaiting deployment of this bundle: deployment and client ids plus the drift report"
                         }
                     },
                     "variables": {
@@ -1896,6 +1983,49 @@
                         "type": "array",
                         "items": {
                             "type": "object"
+                        },
+                        "x-conditional": true
+                    },
+                    "drift": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "type": "string"
+                            },
+                            "changed": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "key": {
+                                            "type": "string"
+                                        },
+                                        "type": {
+                                            "type": "string"
+                                        },
+                                        "name": {
+                                            "type": "string"
+                                        },
+                                        "public_id": {
+                                            "type": "string"
+                                        },
+                                        "state": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            },
+                            "latest_version": {
+                                "type": "integer",
+                                "nullable": true
+                            },
+                            "deployed_version": {
+                                "type": "integer",
+                                "nullable": true
+                            },
+                            "behind": {
+                                "type": "boolean"
+                            }
                         },
                         "x-conditional": true
                     }
@@ -2133,6 +2263,10 @@
                             },
                             "to": {
                                 "type": "string"
+                            },
+                            "days": {
+                                "type": "integer",
+                                "x-conditional": true
                             }
                         }
                     },
@@ -2147,6 +2281,14 @@
                             },
                             "conversions": {
                                 "type": "integer"
+                            },
+                            "sessions": {
+                                "type": "integer"
+                            },
+                            "conversion_rate": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Conversions per 100 sessions, null without sessions"
                             },
                             "by_product": {
                                 "type": "object",
@@ -2215,6 +2357,17 @@
                                 "needs_setup": {
                                     "type": "integer"
                                 },
+                                "sessions": {
+                                    "type": "integer"
+                                },
+                                "conversion_rate": {
+                                    "type": "number",
+                                    "nullable": true,
+                                    "description": "Conversions per 100 sessions, null without sessions"
+                                },
+                                "drifted": {
+                                    "type": "integer"
+                                },
                                 "integrations": {
                                     "type": "object",
                                     "properties": {
@@ -2278,6 +2431,17 @@
                             },
                             "ai_generations": {
                                 "type": "integer"
+                            },
+                            "sessions": {
+                                "type": "integer"
+                            },
+                            "conversion_rate": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Conversions per 100 sessions, null without sessions"
+                            },
+                            "drifted": {
+                                "type": "integer"
                             }
                         }
                     },
@@ -2289,6 +2453,10 @@
                             },
                             "to": {
                                 "type": "string"
+                            },
+                            "days": {
+                                "type": "integer",
+                                "x-conditional": true
                             }
                         }
                     },
@@ -3026,6 +3194,14 @@
                         "type": "string",
                         "format": "date-time",
                         "nullable": true
+                    },
+                    "sync_direction": {
+                        "type": "string",
+                        "enum": [
+                            "inbound",
+                            "outbound",
+                            "two_way"
+                        ]
                     }
                 }
             },
@@ -3114,6 +3290,26 @@
                                 },
                                 "discovers_transitions": {
                                     "type": "boolean"
+                                },
+                                "availability": {
+                                    "type": "string",
+                                    "enum": [
+                                        "native",
+                                        "beta",
+                                        "webhook_recipe",
+                                        "marketplace"
+                                    ]
+                                },
+                                "sync_directions": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string",
+                                        "enum": [
+                                            "inbound",
+                                            "outbound",
+                                            "two_way"
+                                        ]
+                                    }
                                 }
                             }
                         }
@@ -3166,6 +3362,14 @@
                                     "type": "string",
                                     "format": "date-time",
                                     "nullable": true
+                                },
+                                "sync_direction": {
+                                    "type": "string",
+                                    "enum": [
+                                        "inbound",
+                                        "outbound",
+                                        "two_way"
+                                    ]
                                 }
                             }
                         }
@@ -3221,6 +3425,14 @@
                                 "type": "string",
                                 "format": "date-time",
                                 "nullable": true
+                            },
+                            "sync_direction": {
+                                "type": "string",
+                                "enum": [
+                                    "inbound",
+                                    "outbound",
+                                    "two_way"
+                                ]
                             }
                         }
                     },
@@ -3295,6 +3507,32 @@
                         "type": "string",
                         "format": "date-time",
                         "nullable": true
+                    },
+                    "reports_deletions": {
+                        "type": "boolean"
+                    },
+                    "reconciliation": {
+                        "type": "object",
+                        "properties": {
+                            "last_run_at": {
+                                "type": "string",
+                                "format": "date-time",
+                                "nullable": true
+                            },
+                            "completed_at": {
+                                "type": "string",
+                                "format": "date-time",
+                                "nullable": true
+                            },
+                            "removed_total": {
+                                "type": "integer"
+                            },
+                            "in_progress": {
+                                "type": "boolean"
+                            }
+                        },
+                        "nullable": true,
+                        "description": "Sources that cannot report deletions (Help Scout) are reconciled by a periodic sweep; null for the others"
                     }
                 }
             },
@@ -3379,6 +3617,32 @@
                                     "type": "string",
                                     "format": "date-time",
                                     "nullable": true
+                                },
+                                "reports_deletions": {
+                                    "type": "boolean"
+                                },
+                                "reconciliation": {
+                                    "type": "object",
+                                    "properties": {
+                                        "last_run_at": {
+                                            "type": "string",
+                                            "format": "date-time",
+                                            "nullable": true
+                                        },
+                                        "completed_at": {
+                                            "type": "string",
+                                            "format": "date-time",
+                                            "nullable": true
+                                        },
+                                        "removed_total": {
+                                            "type": "integer"
+                                        },
+                                        "in_progress": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "nullable": true,
+                                    "description": "Sources that cannot report deletions (Help Scout) are reconciled by a periodic sweep; null for the others"
                                 }
                             }
                         }
@@ -4936,6 +5200,9 @@
                     },
                     "target_id": {
                         "type": "integer"
+                    },
+                    "project_id": {
+                        "nullable": true
                     },
                     "created_at": {
                         "type": "string"
@@ -7054,7 +7321,7 @@
                 "properties": {
                     "settings": {
                         "type": "object",
-                        "description": "Merged key by key. Includes access_mode (public | verified_email | invited | workspace | sso), editable_submissions, editable_submissions_button_text, enable_partial_submissions, auto_save, draft_retention_days (1-365), draft_abandon_after_hours (1-720), draft_notice, draft_recovery_email."
+                        "description": "Merged key by key. Includes link_only_notifications (boolean: notification emails carry no answers, only the form name, time and a dashboard link), access_mode (public | verified_email | invited | workspace | sso), editable_submissions, editable_submissions_button_text, enable_partial_submissions, auto_save, draft_retention_days (1-365), draft_abandon_after_hours (1-720), draft_notice, draft_recovery_email, draft_stored_fields (field names a draft may hold; null = all), partials_in_metrics."
                     },
                     "access_allowlist": {
                         "type": "array",
@@ -7799,6 +8066,73 @@
                                 "$ref": "#/components/schemas/CursorPaginationMeta"
                             }
                         ]
+                    }
+                }
+            },
+            "WebhookFailedDeliveriesReplay": {
+                "type": "object",
+                "properties": {
+                    "delivery_ids": {
+                        "type": "array",
+                        "maxItems": 500,
+                        "items": {
+                            "type": "integer"
+                        },
+                        "description": "Failed deliveries to replay. Required unless all_matching is true. Ids that are not in the failed queue (another workspace, already replayed or delivered) are ignored."
+                    },
+                    "all_matching": {
+                        "type": "boolean",
+                        "description": "Replay every failed delivery the filters match instead of listed ids, newest 500 per call."
+                    },
+                    "form": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Only deliveries of this form (public_id)."
+                    },
+                    "from": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true
+                    },
+                    "to": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true
+                    },
+                    "status_code": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "4xx, 5xx, none (no HTTP answer: timeout, refused, blocked) or an exact code such as 503."
+                    }
+                }
+            },
+            "WebhookFailedDeliveriesReplayResponse": {
+                "type": "object",
+                "properties": {
+                    "data": {
+                        "type": "object",
+                        "properties": {
+                            "queued": {
+                                "type": "integer",
+                                "description": "Deliveries queued for replay. Each is re-sent as a fresh attempt."
+                            },
+                            "delivery_ids": {
+                                "type": "array",
+                                "items": {
+                                    "type": "integer"
+                                },
+                                "description": "The failed deliveries that were queued."
+                            },
+                            "has_more": {
+                                "type": "boolean",
+                                "description": "More failed deliveries match than one call replays; call again to continue."
+                            }
+                        }
+                    },
+                    "operation": {
+                        "$ref": "#/components/schemas/OperationPointer",
+                        "x-conditional": true,
+                        "description": "Present when background work was queued"
                     }
                 }
             },
@@ -10876,6 +11210,207 @@
                     }
                 }
             },
+            "FormTestCaseExpectations": {
+                "type": "object",
+                "properties": {
+                    "calculations": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Expected calculation results keyed by calculation name"
+                    },
+                    "visible": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Field keys that must be shown"
+                    },
+                    "hidden": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Field keys that must be hidden"
+                    },
+                    "end_screen": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Expected end screen: `ending` (the default ending) or `redirect:<url>`"
+                    }
+                }
+            },
+            "FormTestCase": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "answers": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "Answers keyed by field key"
+                    },
+                    "expectations": {
+                        "$ref": "#/components/schemas/FormTestCaseExpectations"
+                    },
+                    "last_status": {
+                        "type": "string",
+                        "nullable": true,
+                        "enum": [
+                            "passed",
+                            "failed",
+                            null
+                        ]
+                    },
+                    "last_result": {
+                        "type": "object",
+                        "nullable": true,
+                        "additionalProperties": true
+                    },
+                    "last_run_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    }
+                }
+            },
+            "FormTestCaseCollection": {
+                "type": "object",
+                "properties": {
+                    "data": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/FormTestCase"
+                        }
+                    },
+                    "end_screens": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "End screens the form can reach: `ending` plus every `redirect:<url>`"
+                    }
+                }
+            },
+            "FormTestCaseCreate": {
+                "type": "object",
+                "required": [
+                    "name",
+                    "answers",
+                    "expectations"
+                ],
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "maxLength": 120
+                    },
+                    "answers": {
+                        "type": "object",
+                        "additionalProperties": true
+                    },
+                    "expectations": {
+                        "$ref": "#/components/schemas/FormTestCaseExpectations"
+                    }
+                }
+            },
+            "FormTestCaseUpdate": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "maxLength": 120
+                    },
+                    "answers": {
+                        "type": "object",
+                        "additionalProperties": true
+                    },
+                    "expectations": {
+                        "$ref": "#/components/schemas/FormTestCaseExpectations"
+                    }
+                }
+            },
+            "FormTestCaseRun": {
+                "type": "object",
+                "properties": {
+                    "ids": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer"
+                        },
+                        "description": "Run only these test cases; omit to run all"
+                    }
+                }
+            },
+            "FormTestCaseRunResult": {
+                "type": "object",
+                "required": [
+                    "total",
+                    "passed",
+                    "failed",
+                    "results"
+                ],
+                "properties": {
+                    "total": {
+                        "type": "integer"
+                    },
+                    "passed": {
+                        "type": "integer"
+                    },
+                    "failed": {
+                        "type": "integer"
+                    },
+                    "results": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "id": {
+                                    "type": "integer"
+                                },
+                                "name": {
+                                    "type": "string"
+                                },
+                                "passed": {
+                                    "type": "boolean"
+                                },
+                                "failures": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "properties": {
+                                            "check": {
+                                                "type": "string"
+                                            },
+                                            "field": {
+                                                "type": "string",
+                                                "nullable": true
+                                            },
+                                            "expected": {},
+                                            "actual": {},
+                                            "message": {
+                                                "type": "string"
+                                            }
+                                        }
+                                    }
+                                },
+                                "actual": {
+                                    "type": "object",
+                                    "additionalProperties": true,
+                                    "description": "What the run produced: calculations, visible, hidden and end_screen"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
             "SubmissionBulkResult": {
                 "type": "object",
                 "required": [
@@ -13829,6 +14364,7 @@
                             "waiting_on_customer",
                             "snoozed",
                             "auto_reply",
+                            "closed",
                             null
                         ]
                     },
@@ -20876,6 +21412,17 @@
                             "type": "string"
                         },
                         "description": "public_ids of the duplicates, at most 10"
+                    },
+                    "choices": {
+                        "type": "object",
+                        "description": "Optional per-field choices: a custom field key, owner or lifecycle_stage => survivor (the contact keeps its value) or loser (the duplicate value replaces it). Needs the right to delete the duplicates. Without choices a merge keeps its usual rules",
+                        "additionalProperties": {
+                            "type": "string",
+                            "enum": [
+                                "survivor",
+                                "loser"
+                            ]
+                        }
                     }
                 }
             },
@@ -26215,6 +26762,173 @@
                 }
             }
         },
+        "/forms/{form}/test-cases": {
+            "parameters": [
+                {
+                    "name": "form",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                        "type": "string"
+                    }
+                }
+            ],
+            "get": {
+                "tags": [
+                    "Forms"
+                ],
+                "summary": "List the form's saved test cases (answers in, expected calculations, shown and hidden fields and end screen out) and the end screens the form can reach (forms:read)",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/FormTestCaseCollection"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Forms"
+                ],
+                "summary": "Save a test case; up to 50 per form (forms:write)",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/FormTestCaseCreate"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/FormTestCase"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/forms/{form}/test-cases/run": {
+            "parameters": [
+                {
+                    "name": "form",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                        "type": "string"
+                    }
+                }
+            ],
+            "post": {
+                "tags": [
+                    "Forms"
+                ],
+                "summary": "Run every test case, or only `ids`, against the current form and record each result; `failed` tells a pipeline whether to stop (forms:write)",
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/FormTestCaseRun"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/FormTestCaseRunResult"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/forms/{form}/test-cases/{testCase}": {
+            "parameters": [
+                {
+                    "name": "form",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                        "type": "string"
+                    }
+                },
+                {
+                    "name": "testCase",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                        "type": "string"
+                    }
+                }
+            ],
+            "put": {
+                "tags": [
+                    "Forms"
+                ],
+                "summary": "Update a test case; any change clears its last result (forms:write)",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/FormTestCaseUpdate"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/FormTestCase"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Forms"
+                ],
+                "summary": "Delete a test case (forms:write)",
+                "responses": {
+                    "204": {
+                        "description": "Deleted"
+                    }
+                }
+            }
+        },
         "/forms/{form}/autoresponder/test": {
             "parameters": [
                 {
@@ -27985,6 +28699,77 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/PlanGateError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "Idempotency-Key",
+                        "in": "header",
+                        "required": false,
+                        "description": "Unique key (max 255 characters), scoped to your workspace, endpoint and payload. Repeating it with the same payload replays the original response within 7 days; reusing it with a different payload returns 409 idempotency_key_reused.",
+                        "schema": {
+                            "type": "string",
+                            "maxLength": 255
+                        }
+                    }
+                ]
+            }
+        },
+        "/webhooks/failed-deliveries/replay": {
+            "post": {
+                "tags": [
+                    "Webhooks"
+                ],
+                "summary": "Bulk replay from the failed-delivery queue: form webhook deliveries whose automatic retries ran out, by id or everything the filters match (webhooks:write). Every delivery's webhook is authorised on its own; at most 500 per call, newest first; queued",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/WebhookFailedDeliveriesReplay"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "202": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/WebhookFailedDeliveriesReplayResponse"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Location": {
+                                "description": "Where to poll the operation (the same as operation.status_url) when background work was queued",
+                                "schema": {
+                                    "type": "string",
+                                    "format": "uri"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The plan does not include this feature (feature_requires_upgrade, with the plan that does and an upgrade link), or the token lacks the ability",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PlanGateError"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Idempotency-Key reused with a different payload (idempotency_key_reused) or the first request is still running (operation_pending)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConflictError"
                                 }
                             }
                         }
@@ -32265,7 +33050,7 @@
                 "tags": [
                     "CRM"
                 ],
-                "summary": "Merge a duplicate company into this one, queued (contacts:write)",
+                "summary": "Merge a duplicate company into this one, queued; optional `choices` (field key => survivor | loser) settle fields one by one and need the right to delete the duplicate (contacts:write)",
                 "responses": {
                     "202": {
                         "description": "OK",
@@ -34569,6 +35354,31 @@
                 ]
             }
         },
+        "/agency/domain-allowance": {
+            "get": {
+                "tags": [
+                    "Agency"
+                ],
+                "summary": "The custom-domain allowance: plan allowance, extra domains, and how portal, campaign and client domains draw from it (agency:read)",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "ok": {
+                                            "type": "boolean"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/agency/report-schedules": {
             "get": {
                 "tags": [
@@ -36067,6 +36877,9 @@
                                             "type": "array"
                                         },
                                         "ab_significance": {
+                                            "nullable": true
+                                        },
+                                        "ab_report": {
                                             "nullable": true
                                         },
                                         "exclusions": {
