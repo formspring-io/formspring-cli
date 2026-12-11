@@ -4,8 +4,11 @@
 
 ### Changed
 
-- Synced `schema/` with the current API: 677 REST operations (was 80), 860 agent tools (was 74), and a new
+- Synced `schema/` with the current API: 903 REST operations (was 80), 1000 agent tools (was 74), and a new
   `schema/import-contract.json` describing the response import steps, limits and checksum.
+- 2026-12-11 sync adds form test cases (`/forms/{form}/test-cases` list, create, update, delete and `run`), bulk replay
+  of failed webhook deliveries (`POST /webhooks/failed-deliveries/replay`) and `GET /agency/domain-allowance`, plus the
+  matching agent tools. Until they get named commands, call them with `formspring api request`.
 - `schema/routes.json` now keeps only the public route table (domain, method, uri, name). `npm run sync-schema`
   applies this automatically.
 - API errors print the `request_id` and handle the typed error envelope, including hints for idempotency conflicts and
@@ -22,7 +25,7 @@
   `funnels analytics`, `bookings ...`), automations (`forms|funnels|surveys automations` with runs and versions,
   `automation-limits`), the feedback hub digest schedule, data tables, documents and signing, and the migration
   commands that were documented but missing (`forms imports`, `migrations`, `sandbox`, `tokens audit`,
-  `forms webhooks`). 282 commands are written from `schema/openapi.json` by `npm run scaffold-resources`; the list is
+  `forms webhooks`). 376 commands are written from `schema/openapi.json` by `npm run scaffold-resources`; the list is
   saved in `schema/cli-commands.json` and shown by `formspring commands --json`.
 - `--all` on cursor lists (and `api request GET ... --all`) to return every page in one result.
 - `--idempotency-key` on every write that accepts an `Idempotency-Key` header, and on `api request`.

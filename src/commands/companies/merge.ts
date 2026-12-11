@@ -18,7 +18,7 @@ const spec: ResourceSpec = {
 }
 
 export default class CompaniesMergeResource extends ResourceCommand {
-  static description = "Merge a duplicate company into this one, queued (contacts:write)"
+  static description = "Merge a duplicate company into this one, queued; optional `choices` (field key => survivor | loser) settle fields one by one and need the right to delete the duplicate (contacts:write)"
 
   static examples = ["<%= config.bin %> companies merge --company VALUE --json"]
 

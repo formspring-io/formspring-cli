@@ -37,7 +37,7 @@
     {
         "group": "Forms",
         "name": "publish_form",
-        "description": "Publish a form so it accepts submissions, with the same checks as the dashboard (at least one field, every block complete). Members without publish permission raise an approval request instead. Returns the public URL and embed snippets. Requires `forms:write`.",
+        "description": "Publish a form so it accepts submissions, with the same checks as the dashboard (at least one field, every block complete). Renaming or removing a field key that an integration mapping, webhook or calculation uses returns `needs_confirmation` with the warnings instead; repeat with `acknowledge_warnings: true` to publish anyway. Members without publish permission raise an approval request instead. Returns the public URL and embed snippets. Requires `forms:write`.",
         "input_schema": null,
         "mcp_only": false
     },
@@ -100,6 +100,41 @@
     {
         "group": "Forms",
         "name": "restore_form_version",
+        "description": "",
+        "input_schema": null,
+        "mcp_only": false
+    },
+    {
+        "group": "Forms",
+        "name": "get_form_publish_impact",
+        "description": "",
+        "input_schema": null,
+        "mcp_only": false
+    },
+    {
+        "group": "Forms",
+        "name": "list_form_test_cases",
+        "description": "",
+        "input_schema": null,
+        "mcp_only": false
+    },
+    {
+        "group": "Forms",
+        "name": "save_form_test_case",
+        "description": "",
+        "input_schema": null,
+        "mcp_only": false
+    },
+    {
+        "group": "Forms",
+        "name": "delete_form_test_case",
+        "description": "",
+        "input_schema": null,
+        "mcp_only": false
+    },
+    {
+        "group": "Forms",
+        "name": "run_form_test_cases",
         "description": "",
         "input_schema": null,
         "mcp_only": false
@@ -479,6 +514,13 @@
         "group": "Webhooks",
         "name": "replay_webhook_delivery",
         "description": "Re-queue a previous webhook delivery as a fresh attempt (a new delivery row you can follow). Requires `webhooks:write`.",
+        "input_schema": null,
+        "mcp_only": false
+    },
+    {
+        "group": "Webhooks",
+        "name": "replay_failed_webhook_deliveries",
+        "description": "Bulk replay from the failed-delivery queue: form webhook deliveries whose automatic retries ran out. Pass `delivery_ids`, or `all_matching: true` with optional filters (form, from, to, status_code). Each delivery is re-sent as a fresh attempt; deliveries that were replayed or succeeded meanwhile are skipped. At most 500 per call, newest first; `has_more` says another call would find more. Requires `webhooks:write`.",
         "input_schema": null,
         "mcp_only": false
     },
@@ -3957,7 +3999,7 @@
     {
         "group": "Funnels",
         "name": "get_funnel_analytics",
-        "description": "Get funnel analytics summary (funnel drop-off, completion, sources), optionally filtered by utm_source / utm_campaign / utm_medium and a from / to date range, like the dashboard analytics page. A funnel with score bands also returns `outcomes` (key, label, screen_id, count, share) and `scored_total`: how its scored, non-spam submissions split across the bands. Requires `funnels:analytics`.",
+        "description": "Get funnel analytics summary (funnel drop-off, completion, sources), optionally filtered by utm_source / utm_campaign / utm_medium and a from / to date range, like the dashboard analytics page. A funnel with score bands also returns `outcomes` (key, label, screen_id, count, share) and `scored_total`: how its scored, non-spam submissions split across the bands. A funnel running an A/B test also returns `ab_report`: per variant the sample size (sessions), conversion rate, share of traffic with no known source, downstream outcomes (leads, qualified, bookings, paid orders with net revenue, CRM won/lost) and a `sample_state` of `too_few_samples` until it reaches `min_sessions_per_variant`; `not_credited` counts outcomes no variant can be credited with (no consent, no session, or outside the test). `ab_significance` holds the winner verdict. Requires `funnels:analytics`.",
         "input_schema": null,
         "mcp_only": false
     },

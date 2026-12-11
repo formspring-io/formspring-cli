@@ -161,6 +161,14 @@
     },
     {
         "method": "GET",
+        "path": "/agency/domain-allowance",
+        "name": "api.agency.domain-allowance.show",
+        "transport": "rest",
+        "cli_command": "api request",
+        "mcp_tool": null
+    },
+    {
+        "method": "GET",
         "path": "/agency/overview",
         "name": "api.agency.overview",
         "transport": "rest",
@@ -4368,6 +4376,46 @@
         "mcp_tool": null
     },
     {
+        "method": "GET",
+        "path": "/forms/{form}/test-cases",
+        "name": "api.forms.test-cases.index",
+        "transport": "rest",
+        "cli_command": "api request",
+        "mcp_tool": "forms.test-cases.index"
+    },
+    {
+        "method": "POST",
+        "path": "/forms/{form}/test-cases",
+        "name": "api.forms.test-cases.store",
+        "transport": "rest",
+        "cli_command": "api request",
+        "mcp_tool": "forms.test-cases.store"
+    },
+    {
+        "method": "POST",
+        "path": "/forms/{form}/test-cases/run",
+        "name": "api.forms.test-cases.run",
+        "transport": "rest",
+        "cli_command": "api request",
+        "mcp_tool": "forms.test-cases.run"
+    },
+    {
+        "method": "DELETE",
+        "path": "/forms/{form}/test-cases/{testCase}",
+        "name": "api.forms.test-cases.destroy",
+        "transport": "rest",
+        "cli_command": "api request",
+        "mcp_tool": "forms.test-cases.destroy"
+    },
+    {
+        "method": "PUT",
+        "path": "/forms/{form}/test-cases/{testCase}",
+        "name": "api.forms.test-cases.update",
+        "transport": "rest",
+        "cli_command": "api request",
+        "mcp_tool": "forms.test-cases.update"
+    },
+    {
         "method": "POST",
         "path": "/forms/{form}/unpublish",
         "name": "api.forms.unpublish",
@@ -7005,6 +7053,14 @@
         "name": "api.tokens.audit",
         "transport": "rest",
         "cli_command": "tokens audit",
+        "mcp_tool": null
+    },
+    {
+        "method": "POST",
+        "path": "/webhooks/failed-deliveries/replay",
+        "name": "api.webhooks.failed-deliveries.replay",
+        "transport": "rest",
+        "cli_command": "api request",
         "mcp_tool": null
     },
     {
